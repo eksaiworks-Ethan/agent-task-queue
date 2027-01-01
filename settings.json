@@ -1,0 +1,64 @@
+{
+  "server": {
+    "mode": "external",
+    "base_url": "http://127.0.0.1:8080",
+    "port": 4096,
+    "hostname": "127.0.0.1",
+    "ready_timeout_seconds": 60
+  },
+  "gate": {
+    "enabled": false,
+    "port": 47831,
+    "plugin_install": true,
+    "plugin_poll_ms": 300,
+    "plugin_timeout_seconds": 1800,
+    "bind_host": "127.0.0.1"
+  },
+  "task": {
+    "model": "llama-cpp/Qwen4-35B-A3B-UD-Q4_K_XL",
+    "agent": "build",
+    "directory": "/workspace",
+    "step_timeout_seconds": 21600,
+    "poll_seconds": 0.25,
+    "path_map": {}
+  },
+  "scheduler": {
+    "tick_seconds": 0.5,
+    "allow_bg_when_tui_idle": false,
+    "bg_permission_skip": true,
+    "max_waiting": 2
+  },
+  "data_dir": "data",
+  "log_level": "INFO",
+  "api": {
+    "enabled": true,
+    "bind_host": "127.0.0.1",
+    "port": 47832,
+    "max_prompt_chars": 20000
+  },
+  "gas": {
+    "timeout_seconds": 60
+  },
+  "task_queue": {
+    "base_url": "http://127.0.0.1:47832",
+    "timeout_seconds": 15
+  },
+  "agent": {
+    "workspace_dir": "/workspace",
+    "task_root": "gas_tasks"
+  },
+  "bridge": {
+    "enabled": true,
+    "poll_seconds": 10,
+    "max_concurrent": 1,
+    "fetch_interval_seconds": 30,
+    "submit_grace_seconds": 120,
+    "next_status_on_complete": "in_review",
+    "max_reruns": 3,
+    "max_report_attempts": 5,
+    "max_report_chars": 4000,
+    "max_prompt_chars": 18000,
+    "once_wait_seconds": 0,
+    "once_poll_seconds": 15
+  }
+}

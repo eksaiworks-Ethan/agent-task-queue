@@ -1,0 +1,8 @@
+.env
+.env.*
+__pycache__/
+*.pyc
+data/
+settings.local.json
+FLOWCHART.md
+要件定義.md

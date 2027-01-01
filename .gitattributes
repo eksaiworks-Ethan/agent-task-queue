@@ -1,0 +1,4 @@
+# line endings: LF everywhere, CRLF for Windows batch files
+* text=auto eol=lf
+*.bat text eol=crlf
+*.xlsx binary
