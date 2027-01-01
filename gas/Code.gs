@@ -2,7 +2,7 @@
 // 設定項目
 // ==========================================
 const SHEET_NAME = 'tasks'; // シート名
-// 簡易認証用トークン（★貼り付け後、今お使いの値に書き換えてください）
+// 簡易認証用トークン（★貼り付け後、自分で決めた長いランダムな文字列に書き換えてください）
 const API_TOKEN = '***';
 const MAX_RETRY = 3; // 自動リトライ上限回数
 
@@ -28,7 +28,7 @@ const COLS = {
 
 /**
  * POSTリクエストのエントリーポイント
- * MCPサーバーから JSON でアクションを受け取る
+ * ブリッジ（PC側のプログラム）から JSON でアクションを受け取る
  */
 function doPost(e) {
   const lock = LockService.getScriptLock();
