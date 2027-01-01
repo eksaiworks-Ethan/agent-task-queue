@@ -40,6 +40,11 @@ function doPost(e) {
   try {
     const params = JSON.parse(e.postData.contents);
 
+    // API_TOKEN が初期値のままなら、すべての依頼を断る
+    if (API_TOKEN === '***') {
+      return createJsonResponse({ success: false, error: 'API_TOKEN is not set: change it in Code.gs and redeploy' });
+    }
+
     // トークン認証
     if (params.token !== API_TOKEN) {
       return createJsonResponse({ success: false, error: 'Unauthorized: Invalid token' });
